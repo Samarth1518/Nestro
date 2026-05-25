@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  /* Editorial / quiet luxury palette */
+  --color-background: oklch(0.955 0.014 75);          /* warm cream */
+  --color-foreground: oklch(0.18 0.012 50);           /* deep charcoal */
+
+  --color-card: oklch(0.995 0.004 80);                /* near-white card */
+  --color-card-foreground: oklch(0.18 0.012 50);
+
+  --color-muted: oklch(0.91 0.012 75);                /* warmer muted */
+  --color-muted-foreground: oklch(0.45 0.018 60);     /* warm gray */
+
+  --color-border: oklch(0.84 0.018 70);               /* warm hairline */
+  --color-input: oklch(0.88 0.014 70);
+  --color-ring: oklch(0.45 0.06 145);
+
+  /* Primary — deep olive / cypress */
+  --color-primary: oklch(0.40 0.058 145);
+  --color-primary-foreground: oklch(0.97 0.012 80);
+
+  /* Accent — terracotta (used sparingly) */
+  --color-accent: oklch(0.95 0.014 75);
+  --color-accent-foreground: oklch(0.18 0.012 50);
+  --color-terracotta: oklch(0.62 0.13 38);
+
+  --color-destructive: oklch(0.55 0.20 27);
+  --color-destructive-foreground: oklch(0.985 0 0);
+
+  /* Dark surface (used on hero / overlay states) */
+  --color-ink: oklch(0.16 0.012 50);
+  --color-ink-foreground: oklch(0.97 0.012 80);
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+
+  --font-sans: var(--font-geist-sans);
+  --font-serif: var(--font-fraunces);
+  --font-mono: var(--font-geist-mono);
+}
+
+html, body { height: 100%; }
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* { border-color: var(--color-border); }
+
+/* Subtle paper-grain noise overlay site-wide */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* Slow Ken Burns zoom for hero imagery */
+@keyframes kenburns {
+  0%   { transform: scale(1.04) translate3d(0, 0, 0); }
+  100% { transform: scale(1.14) translate3d(0, -2%, 0); }
+}
+.kenburns {
+  animation: kenburns 24s ease-out forwards;
+  will-change: transform;
+}
+
+/* Marquee — infinite horizontal scroll */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee 40s linear infinite;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kenburns, .marquee { animation: none; }
+}
+
+/* Magnetic hover — micro-interaction on key CTAs */
+.magnetic {
+  transition: transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+
+/* Word-mark utility — wide-tracked letterforms */
+.tracked-wide { letter-spacing: 0.42em; }
+.tracked-md   { letter-spacing: 0.18em; }
+
+/* Hairline divider */
+.hairline { height: 1px; background: var(--color-border); }
